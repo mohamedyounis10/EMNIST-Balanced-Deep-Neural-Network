@@ -178,8 +178,6 @@ Trained with `SGD (lr=0.01, momentum=0.9)`, `batch_size=64`, `max_epochs=100`, `
 
 ### Expected Outputs / Repository Artifacts
 - `EMNIST_DNN_Final_Project_Completed.ipynb` — Complete notebook with code, plots, and observations *(rename if your file differs)*
-- `results_comparison.csv` — Pure cross-entropy comparison across all key experiments
-- `tuning_results.csv` — Full log of all 20 Random Search trials sorted by validation loss
 - `README.md` — Project documentation
 
 ### Requirements & Reproduction
