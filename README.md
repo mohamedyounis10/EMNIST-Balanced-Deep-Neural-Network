@@ -1,6 +1,5 @@
 # EMNIST Balanced — Deep Neural Network Training & Optimization
 
-**Course:** Neural Networks (AIE231) — King Salman International University  
 **Authors:** Mohamed Younis, Somaiyah muhammad, Mohamed Ahmed 
 
 This project builds and systematically optimizes a fully connected Deep Neural Network (DNN) for the **47-class EMNIST Balanced** handwritten character dataset. It analyzes overfitting in a baseline architecture, evaluates **Dropout** and **L2 Regularization** individually and combined, performs **Random Search hyperparameter tuning with Early Stopping**, and evaluates the final model on a held-out test set.
