@@ -59,6 +59,8 @@ EMNIST Balanced merges 15 visually similar lowercase letters (`c, i, j, k, l, m,
 - **Total parameters:** `572,207` (`2.18 MB`), all trainable
 - **Training setup:** `Adam` (`lr=0.001`), `sparse_categorical_crossentropy`, `batch_size=128`, `epochs=30`, `seed=42`
 
+<img width="1707" height="588" alt="Screenshot 2026-12-23 125033" src="https://github.com/user-attachments/assets/1237a7b2-3325-4101-9aa1-9248ba7db576" />
+
 ### Diagnosis: Overfitting
 During `fit()`, training accuracy climbed to `95.70%` (`loss = 0.1101`) while validation accuracy plateaued at `82.00%`, and validation loss diverged from `0.5392` (epoch 4) to `0.7794` (epoch 30). Under unified evaluation (`summarize()`), pure training/validation cross-entropy was `0.1583 / 0.7716` with accuracies `93.79% / 82.00%` (**11.8-point gap**).
 
@@ -91,6 +93,8 @@ All Part 3 experiments kept the baseline architecture (`512-256-128`), `tanh`, `
 | `Dropout 0.2 + L2 1e-4` | 0.3500 | 0.4681 | 87.33% | 84.24% |
 | `Dropout 0.2 + L2 1e-3` | 0.5476 | 0.5980 | 81.85% | 80.57% |
 
+<img width="1698" height="615" alt="Screenshot 2026-12-23 125148" src="https://github.com/user-attachments/assets/9b3ac4cc-bdba-448c-ace4-6cb1eca52b97" />
+
 **Key takeaway:** Dropout `0.2` drove nearly the entire improvement (`82.00% → 85.01%`). Adding a mild `L2=1e-5` nudged pure validation loss down slightly (`0.4638 → 0.4556`), whereas combining Dropout `0.2` with strong `L2=1e-3` over-regularized the model into underfitting (`80.57%`). The winning setup (`REG = {'dropout': 0.2, 'l2': 1e-5}`) was carried forward to Parts 4 and 5.
 
 ---
@@ -116,6 +120,8 @@ All Part 3 experiments kept the baseline architecture (`512-256-128`), `tanh`, `
 | 4 | Trial 7 | `adam` | 0.003 | 256 | `4 × 256` | 0.5456 | 82.10% | 17 (12) |
 | 5 | Trial 20 | `sgd` | 0.001 | 128 | `4 × 512` | 0.5517 | 82.19% | 50 (50) |
 
+<img width="1500" height="607" alt="Screenshot 2026-12-23 125231" src="https://github.com/user-attachments/assets/f6d3bd4d-2244-4207-9ed9-e52ae71764f4" />
+
 ### Tuning & Early Stopping Summary
 - **Compute saved:** `426` epochs run vs. `1,000` maximum (**574 epochs / `57.4%` saved**); **15 of 20 trials** stopped before epoch 50.
 - **Learning-rate stability:** `lr=0.01` destabilized every `adam` and `rmsprop` trial (best epochs occurred at epochs 1–3; **Trial 4**, `rmsprop` at `lr=0.01`, diverged to chance-level `2.13%` accuracy / `12.4397` loss). Conversely, `lr=0.001` gave the lowest mean validation loss (`0.5799`).
@@ -140,6 +146,8 @@ Trained with `SGD (lr=0.01, momentum=0.9)`, `batch_size=64`, `max_epochs=100`, `
 | Baseline Model | 572,207 | 0.7716 | 82.00% | 0.7708 | 81.90% |
 | **Final Model** | **123,055** | **0.4811** | **84.10%** | **0.4913** | **84.04%** |
 
+<img width="1686" height="611" alt="Screenshot 2026-12-23 125347" src="https://github.com/user-attachments/assets/d140b29e-717d-4475-afa5-e9d4145c335e" />
+
 - **Correctly classified:** `15,800` / `18,800` test images (**`3,000` misclassified**).
 - **Most frequent confusions (actual → predicted):**
   `f → F` (180), `L → 1` (140), `O → 0` / `0 → O` (139 and 74 — *verify exact order from notebook output*), `q → 9` (129), `F → f` (91), `I → 1` (80), `L → I` (75), `g → 9` (70), `5 → S` (61). Most errors occur between visually ambiguous character pairs.
@@ -156,8 +164,6 @@ Trained with `SGD (lr=0.01, momentum=0.9)`, `batch_size=64`, `max_epochs=100`, `
 | Combined: Dropout (`0.2`) + L2 (`1e-5`) | 0.2729 | **0.4556** | 89.74% | **85.01%** | 4.73 pts | 30 |
 | Best Hyperparameter Configuration | 0.3668 | 0.4936 | 87.11% | 83.74% | 3.37 pts | 45 |
 | Final Model | 0.3297 | 0.4811 | 88.40% | 84.10% | 4.30 pts | 78 |
-
-*(Exported to `results_comparison.csv`. Note: plotted learning curves in Part 3 & Part 6 show Keras's `fit()` loss, which includes the L2 penalty term for L2-regularized models.)*
 
 ---
 
@@ -186,4 +192,4 @@ Trained with `SGD (lr=0.01, momentum=0.9)`, `batch_size=64`, `max_epochs=100`, `
    pip install numpy pandas matplotlib scikit-learn tensorflow tensorflow-datasets
    ```
 2. Open the notebook in Jupyter or Google Colab (GPU recommended for fast execution — roughly a few seconds per epoch on GPU) and select **Run All**.
-3. The dataset (`emnist/balanced`) downloads automatically through `tensorflow_datasets`, and `tuning_results.csv` + `results_comparison.csv` are regenerated automatically. Random seeds (`42`) are fixed across `keras.utils.set_random_seed`, `train_test_split`, and `random.Random`.
+3. The dataset (`emnist/balanced`) downloads automatically through `tensorflow_datasets`, Random seeds (`42`) are fixed across `keras.utils.set_random_seed`, `train_test_split`, and `random.Random`.
